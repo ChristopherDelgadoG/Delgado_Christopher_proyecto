@@ -15,13 +15,13 @@ public class Player : MonoBehaviour
     public float maxFallDamage = 8f; //Da�o m�ximo que puede recibir el jugador al caer
 
     // public ScoreHUD scoreHUD; //Referencia al ScoreHUD para actualizar el puntaje en pantalla
-    public Transform respawnPoint; //Referencia al punto de respawn del jugador
+     public Transform respawnPoint; //Referencia al punto de respawn del jugador
 
     public int lives = 3; //Cantidad de vidas del jugador
 
-    public AudioSource coinSound; //Referencia al AudioSource del sonido de la moneda
+   // public AudioSource coinSound; //Referencia al AudioSource del sonido de la moneda
 
-    public Animator animator; //Referencia al Animator del jugador
+   // public Animator animator; //Referencia al Animator del jugador
     public SpriteRenderer spriteRenderer; //Referencia al SpriteRenderer del jugador
 
     void Start()
@@ -65,8 +65,8 @@ public class Player : MonoBehaviour
             //SceneManager.LoadScene(SceneManager.GetActiveScene().name); //Resetear la escena
             Death(); //Llamo a la funcin de muerte del jugador
         }
-        animator.SetFloat("speed", MathF.Abs(rb.linearVelocity.x));
-        animator.SetFloat("verticalSpeed", MathF.Abs(rb.linearVelocity.y));
+        // animator.SetFloat("speed", MathF.Abs(rb.linearVelocity.x));
+        // animator.SetFloat("verticalSpeed", MathF.Abs(rb.linearVelocity.y));
         if (rb.linearVelocity.x > 0)
         {
             spriteRenderer.flipX = false;
@@ -93,7 +93,7 @@ public class Player : MonoBehaviour
     {
         score += addedScore;
         Debug.Log("SCORE: " + score);
-        coinSound.Play(); //Reproduzco el sonido de la moneda
+        //coinSound.Play(); //Reproduzco el sonido de la moneda
         // scoreHUD.RefreshScore(); //Actualizo el puntaje en pantalla
 
     }
