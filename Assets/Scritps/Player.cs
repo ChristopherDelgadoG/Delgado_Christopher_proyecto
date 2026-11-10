@@ -12,17 +12,20 @@ public class Player : MonoBehaviour
     public bool canJump = false;
 
     public int score = 0;
-    public float maxFallDamage = 8f; //Da�o m�ximo que puede recibir el jugador al caer
+    public float maxFallDamage = 12f;
 
-    // public ScoreHUD scoreHUD; //Referencia al ScoreHUD para actualizar el puntaje en pantalla
-     public Transform respawnPoint; //Referencia al punto de respawn del jugador
+    public ScoreHUD scoreHUD;
+    public Transform respawnPoint;
 
+    public Key keyObjectScript;
+    
+    
     public int lives = 3; //Cantidad de vidas del jugador
 
-   // public AudioSource coinSound; //Referencia al AudioSource del sonido de la moneda
+    // public AudioSource coinSound; //Referencia al AudioSource del sonido de la moneda
 
-   // public Animator animator; //Referencia al Animator del jugador
-    public SpriteRenderer spriteRenderer; //Referencia al SpriteRenderer del jugador
+    // public Animator animator; //Referencia al Animator del jugador
+    public SpriteRenderer spriteRenderer;
 
     void Start()
     {
@@ -35,19 +38,14 @@ public class Player : MonoBehaviour
         horizontalInput = Input.GetAxis("Horizontal");
 
 
-        /*
-        if(rb.linearVelocity.y == 0)
-        {
-            canJump = true;
-        }
-        */
+
 
         if (canJump)
         {
-            if (Input.GetKeyDown(KeyCode.Space)) //Si justo apret� la tecla "Espacio", entonces hago algo
+            if (Input.GetKeyDown(KeyCode.Space))
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-                //Aqui salto
+
                 canJump = false;
 
             }
@@ -55,18 +53,20 @@ public class Player : MonoBehaviour
 
         //Debug.Log("CanJump?: " + canJump); //CanJump?: true    //CanJump?: false
 
-        if (rb.linearVelocity.y < -2) //Si est� en caida libre, entonces, no puede saltar!
+        if (rb.linearVelocity.y < -2)
         {
             canJump = false;
         }
 
         if (transform.position.y < -5)
         {
-            //SceneManager.LoadScene(SceneManager.GetActiveScene().name); //Resetear la escena
-            Death(); //Llamo a la funcin de muerte del jugador
+
+            Death();
         }
+
         // animator.SetFloat("speed", MathF.Abs(rb.linearVelocity.x));
         // animator.SetFloat("verticalSpeed", MathF.Abs(rb.linearVelocity.y));
+
         if (rb.linearVelocity.x > 0)
         {
             spriteRenderer.flipX = false;
@@ -80,8 +80,7 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
 
-        //transform.Translate(Vector2.right * moveSpeed);
-        //rb.AddForce(Vector2.right * moveSpeed * horizontalInput);
+
 
         rb.linearVelocity = new Vector2(horizontalInput * moveSpeed, rb.linearVelocity.y);
 
@@ -94,7 +93,7 @@ public class Player : MonoBehaviour
         score += addedScore;
         Debug.Log("SCORE: " + score);
         //coinSound.Play(); //Reproduzco el sonido de la moneda
-        // scoreHUD.RefreshScore(); //Actualizo el puntaje en pantalla
+        scoreHUD.RefreshScore();
 
     }
 
@@ -107,10 +106,10 @@ public class Player : MonoBehaviour
             canJump = true;
 
 
-            if (collision.relativeVelocity.y > maxFallDamage) //Si la velocidad de caida es mayor a la velocidad m�xima de da�o, entonces reinicio la escena
+            if (collision.relativeVelocity.y > maxFallDamage)
             {
-                //SceneManager.LoadScene(SceneManager.GetActiveScene().name); 
-                Death(); //Llamo a la funcin de muerte del jugador
+
+                Death();
             }
 
 
@@ -120,8 +119,8 @@ public class Player : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Hazard") || collision.gameObject.CompareTag("Enemy")) //Si es un Hazard O es un Enemy
         {
-            //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-            Death(); //Llamo a la funci�n de muerte del jugador
+
+            Death();
         }
 
     }
@@ -141,11 +140,11 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Spring"))
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 2.7f);
+        // if (collision.gameObject.CompareTag("Spring"))
+        // {
+        //     rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 2.7f);
 
-        }
+        // }
 
         if (collision.gameObject.CompareTag("EnemyHitPoint"))
         {
@@ -163,14 +162,22 @@ public class Player : MonoBehaviour
 
         if (lives <= 0)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name); //Resetear la escena
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
         else
         {
-            transform.position = respawnPoint.position; //Respawnear al jugador en el punto de respawn
-            rb.linearVelocity = Vector2.zero; //Reiniciar la velocidad del jugador al respawnear
+            transform.position = respawnPoint.position;
+            rb.linearVelocity = Vector2.zero;
+            
+
+            if (keyObjectScript.getKeyIsTake())
+            {
+                keyObjectScript.ResetKey();
+            }
+
+
         }
-        // scoreHUD.RefreshLife(); //Actualizo el puntaje en pantalla
+        scoreHUD.RefreshLife();
     }
 
 
