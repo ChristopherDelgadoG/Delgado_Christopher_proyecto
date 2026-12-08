@@ -7,91 +7,111 @@ using System.Collections;
 
 public class ScoreHUD : MonoBehaviour
 {
-    public TextMeshProUGUI scoreText; // referencia al texto del puntaje
-    public Player Player; // referencia al jugador
+    // --- TEXTOS EN PANTALLA ---
+    public TextMeshProUGUI scoreText; // Referencia al texto del puntaje
+    public Player Player; // Referencia al jugador, para leer su puntaje y vidas
+    public TextMeshProUGUI lifeText; // Referencia al texto de vidas
 
-    public GameObject keyHud;
-    public TextMeshProUGUI lifeText; // referencia al texto de vidas   
-    public CanvasGroup fader; //pantalla negra al inicio del juego
-    public float fadeDuration = 1f; //duración del fade
-    private float currentFadeTime = 0f; //tiempo actual del fade
-    public bool faderActive = true; //indica si el fader está activo o no
-    public CanvasGroup winScreen; //pantalla de victoria
-    public string nextLevel; //nombre de la siguiente escena a cargar
+    // --- HUD DE LA LLAVE ---
+    public GameObject keyHud; // Icono de la llave en pantalla
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // --- FADER / PANTALLA NEGRA ---
+    public CanvasGroup fader; // Pantalla negra al inicio del juego
+    public float fadeDuration = 1f; // Duración del fade
+    private float currentFadeTime = 0f; // Tiempo actual del fade
+    public bool faderActive = true; // Indica si el fader está activo o no
+
+    // --- PANTALLA DE VICTORIA Y CAMBIO DE ESCENA ---
+    public CanvasGroup winScreen; // Pantalla de victoria
+    public string nextLevel; // Nombre de la siguiente escena a cargar
+
     void Start()
     {
-        fader.alpha = 1; // pantalla negra al inicio
-        faderActive = false; // activo el fader al inicio
-        currentFadeTime = 1f; // reinicio el tiempo del fade
-        RefreshScore(); // actualiza el texto del puntaje al inicio
-        keyHud.SetActive(false); // oculta el HUD de la llave al inicio
-        RefreshLife(); // actualiza el texto de vidas al inicio
+        // Se ejecuta una sola vez al inicio
+        fader.alpha = 1; // Pantalla negra al inicio
+        faderActive = false; // Activo el fader al inicio
+        currentFadeTime = 1f; // Reinicio el tiempo del fade
+        RefreshScore(); // Actualiza el texto del puntaje al inicio
+        keyHud.SetActive(false); // Oculta el HUD de la llave al inicio
+        RefreshLife(); // Actualiza el texto de vidas al inicio
     }
-    
+
     public void RefreshLife()
     {
-        lifeText.text = $"Vidas: {Player.lives}"; // actualiza el texto de vidas
+        // Actualiza el texto de vidas en pantalla
+        lifeText.text = $"Vidas: {Player.lives}"; // Actualiza el texto de vidas
     }
+
     void Update()
     {
-        if(currentFadeTime > 0 && faderActive == false) // si el tiempo del fade es mayor a 0 y el fader no está activo
+        // Se ejecuta en cada frame, controla el fade de la pantalla negra
+
+        // Si el tiempo del fade es mayor a 0 y el fader no está activo
+        if (currentFadeTime > 0 && faderActive == false)
         {
-            currentFadeTime -= Time.deltaTime; // disminuye el tiempo del fade
-            fader.alpha = currentFadeTime / fadeDuration; // actualiza la opacidad del fader
+            currentFadeTime -= Time.deltaTime; // Disminuye el tiempo del fade
+            fader.alpha = currentFadeTime / fadeDuration; // Actualiza la opacidad del fader, de negro a transparente
         }
-        if(currentFadeTime <= 1 && faderActive == true) // si el tiempo del fade es menor o igual a 0 y el fader no está activo
+
+        // Si el tiempo del fade es menor o igual a 0 y el fader está activo
+        if (currentFadeTime <= 1 && faderActive == true)
         {
-            currentFadeTime += Time.deltaTime; // disminuye el tiempo del fade
-            fader.alpha = currentFadeTime / fadeDuration; // actualiza la opacidad del fader
+            currentFadeTime += Time.deltaTime; // Aumenta el tiempo del fade
+            fader.alpha = currentFadeTime / fadeDuration; // Actualiza la opacidad del fader, de transparente a negro
         }
     }
-   
 
     public void RefreshScore()
     {
-        scoreText.text = $"Puntaje: {Player.score}"; // actualiza el texto del puntaje
+        // Actualiza el texto del puntaje en pantalla
+        scoreText.text = $"Puntaje: {Player.score}"; // Actualiza el texto del puntaje
     }
+
     public void ShowKeyHUD()
     {
-        keyHud.SetActive(true); // muestra el HUD de la llave
+        keyHud.SetActive(true); // Muestra el HUD de la llave
     }
+
     public void HideKeyHUD()
     {
-        keyHud.SetActive(false); // oculta el HUD de la llave
+        keyHud.SetActive(false); // Oculta el HUD de la llave
     }
+
     public void ShowWinScreen()
     {
-        winScreen.DOFade(1, 1f); // hace el fade in de la pantalla de victoria
-        winScreen.interactable = true; // hace que la pantalla de victoria sea interactuable
-        winScreen.blocksRaycasts = true; // hace que la pantalla de victoria bloquee los raycasts
+        // Muestra la pantalla de victoria
+        winScreen.DOFade(1, 1f); // Hace el fade in de la pantalla de victoria, de transparente a visible
+        winScreen.interactable = true; // Hace que la pantalla de victoria sea interactuable, se pueden pulsar sus botones
+        winScreen.blocksRaycasts = true; // Hace que la pantalla de victoria bloquee los raycasts, bloquea los clics de atrás
     }
+
     public void RestartLevel()
-    { 
-        fader.interactable = true; // hace que el fader sea interactuable para que pueda bloquear los raycasts mientras se hace el fade in
-        fader.blocksRaycasts = true; // hace que el fader sea interactuable y
+    {
+        // Reinicia el nivel con fade a negro
+        fader.interactable = true; // Hace que el fader sea interactuable para que pueda bloquear los raycasts mientras se hace el fade in
+        fader.blocksRaycasts = true; // Hace que el fader bloquee los raycasts, para que no se pueda hacer clic mientras se hace el fade
         fader.DOFade(1, 1f).OnComplete(() => {
-           
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name); // reinicia la escena actual
-        }); // hace el fade in de la pantalla negra al reiniciar el nivel
-       
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name); // Reinicia la escena actual
+        }); // Hace el fade in de la pantalla negra al reiniciar el nivel
     }
+
     public void BackToMainMenu()
     {
-        fader.interactable = true; // hace que el fader sea interactuable para que pueda bloquear los raycasts mientras se hace el fade in
-        fader.blocksRaycasts = true; // hace que el fader sea interactuable y bloquee los raycasts para que no se pueda interactuar con el menú mientras se hace el fade in
+        // Vuelve al menú principal con fade a negro
+        fader.interactable = true; // Hace que el fader sea interactuable para que pueda bloquear los raycasts mientras se hace el fade in
+        fader.blocksRaycasts = true; // Hace que el fader bloquee los raycasts para que no se pueda interactuar con el menú mientras se hace el fade in
         fader.DOFade(1, 1f).OnComplete(() => {
-            SceneManager.LoadScene("Menu"); // carga la escena del menú principal
-        }); // hago el fade in de la pantalla negra al volver al menú principal
+            SceneManager.LoadScene("Menu"); // Carga la escena del menú principal
+        }); // Hago el fade in de la pantalla negra al volver al menú principal
     }
 
     public void LoadNextLevel()
     {
-        fader.interactable = true; // hace que el fader sea interactuable para que pueda bloquear los raycasts mientras se hace el fade in
-        fader.blocksRaycasts = true; // hace que el fader sea interactuable y bloquee los raycasts para que no se pueda interactuar con el menú mientras se hace el fade in
+        // Carga el siguiente nivel con fade a negro
+        fader.interactable = true; // Hace que el fader sea interactuable para que pueda bloquear los raycasts mientras se hace el fade in
+        fader.blocksRaycasts = true; // Hace que el fader bloquee los raycasts para que no se pueda interactuar con el menú mientras se hace el fade in
         fader.DOFade(1, 1f).OnComplete(() => {
-            SceneManager.LoadScene(nextLevel); // carga la siguiente escena
-        }); // hago el fade in de la pantalla negra al cargar la siguiente escena
+            SceneManager.LoadScene(nextLevel); // Carga la siguiente escena
+        }); // Hago el fade in de la pantalla negra al cargar la siguiente escena
     }
 }

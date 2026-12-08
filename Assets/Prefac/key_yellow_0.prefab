@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 5497204080808327160}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 14.12, y: 0.85, z: 0}
+  m_LocalScale: {x: 0.14535183, y: 0.14535183, z: 0.14535183}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -83,15 +83,15 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6508212642764552397, guid: f3ec8083edf1dbc459adb6fbeb15a78a, type: 3}
+  m_Sprite: {fileID: -7382262175430794712, guid: 2330ee5b36e34ff4b85bb1f6d1297a27, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.78125, y: 0.53125}
+  m_Size: {x: 11.62, y: 11.6}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!58 &4811017387768987342
@@ -128,8 +128,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.390625
+  m_Offset: {x: -0.07948826, y: 0.052995183}
+  m_Radius: 5.18666
 --- !u!114 &7845039614664947321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,4 +143,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key
   doorObjectScript: {fileID: 0}
+  doorObjectScriptDown: {fileID: 0}
   scoreHUD: {fileID: 0}
+  keyIsTake: 0
+  planet03: {fileID: 0}
+  animator: {fileID: 0}
